@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DVENTO - Smart Digital Shopping Management System</title>
+  <meta name="description"
+    content="Experience the future of online shopping with Dvento. Premium products, unbeatable prices, and exceptional service.">
+  <meta property="og:title" content="DVENTO - Smart Digital Shopping">
+  <meta property="og:description" content="Next-generation e-commerce platform with premium products.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>👑</text></svg>">
+</head>
+
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <div class="banner-text">
+      ✨ <span>Free shipping on orders over $100 | Premium Quality Guaranteed!</span> ✨
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      🔥 <span>Use code DVENTO20 for 20% off your first order!</span> 🔥
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      ⚡ <span>Flash Sale: Up to 50% off Electronics - Limited Time!</span> ⚡
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-main">
+      <a href="index.html" class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+        <img src="images/logo2.jpg" alt="DVENTO Logo"
+          style="height: 55px; border-radius: 8px; object-fit: contain; box-shadow: 0 4px 12px rgba(139,92,246,0.2);">
+        <div class="logo-text" style="display:flex;flex-direction:column;justify-content:center;">
+          <span class="brand-name"
+            style="font-size:1.6rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg, #e9d5ff, #c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;line-height:1;">DVENTO</span>
+          <span class="brand-tagline"
+            style="font-size:0.7rem;color:var(--text-muted);font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Luxury
+            Shopping</span>
+        </div>
+      </a>
+
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search products, brands, categories..." autocomplete="off">
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-action-btn theme-toggle" id="themeToggle" onclick="toggleTheme()"
+          title="Toggle Theme">🌙</button>
+        <a href="wishlist.html" class="nav-action-btn" title="Wishlist">
+          ❤️<span class="badge wishlist-count" style="display:none">0</span>
+        </a>
+        <a href="login.html" class="nav-action-btn user-auth-btn" title="Login">👤</a>
+        <a href="cart.html" class="nav-action-btn" title="Cart">
+          🛒<span class="badge cart-count" style="display:none">0</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </div>
+
+    <div class="nav-categories">
+      <div class="nav-categories-inner">
+        <a href="products.html" class="nav-cat-link active">All Products</a>
+        <a href="products.html?category=electronics" class="nav-cat-link">Electronics</a>
+        <a href="products.html?category=fashion" class="nav-cat-link">Fashion</a>
+        <a href="products.html?category=jewelry" class="nav-cat-link">Jewelry</a>
+        <a href="products.html?category=home" class="nav-cat-link">Home & Living</a>
+        <a href="products.html?category=beauty" class="nav-cat-link">Beauty</a>
+        <a href="products.html?category=sports" class="nav-cat-link">Sports</a>
+        <a href="products.html?category=accessories" class="nav-cat-link">Accessories</a>
+        <a href="products.html?category=books" class="nav-cat-link">Books</a>
+        <a href="products.html?category=automotive" class="nav-cat-link">Automotive</a>
+        <a href="products.html?category=toys" class="nav-cat-link">Toys</a>
+        <a href="products.html?category=pets" class="nav-cat-link">Pets</a>
+        <a href="products.html?category=groceries" class="nav-cat-link">Groceries</a>
+        <a href="products.html?category=office" class="nav-cat-link">Office</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 20px; border-bottom:1px solid var(--border-subtle);">
+      <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem;color:var(--accent-purple-light)">DVENTO</span>
+      <button id="closeMobileMenu" style="font-size:1.3rem;cursor:pointer;background:none;border:none;color:var(--text-primary)">✕</button>
+    </div>
+    <div class="menu-links" style="display:flex; flex-direction:column; padding:15px; gap:10px;">
+      <a href="index.html">🏠 Home</a>
+      <a href="products.html">📦 All Products</a>
+      <a href="products.html?category=electronics">💻 Electronics</a>
+      <a href="products.html?category=fashion">👕 Fashion</a>
+      <a href="products.html?category=jewelry">💎 Jewelry</a>
+      <a href="products.html?category=home">🏘️ Home & Living</a>
+      <a href="products.html?category=beauty">✨ Beauty</a>
+      <a href="products.html?category=sports">⚽ Sports</a>
+      <a href="products.html?category=automotive">🚗 Automotive</a>
+      <a href="products.html?category=toys">🎮 Toys</a>
+      <a href="products.html?category=pets">🐾 Pets</a>
+      <a href="products.html?category=groceries">🍎 Groceries</a>
+      <a href="products.html?category=office">📎 Office</a>
+      <div style="height:1px; background:var(--border-subtle); margin:10px 0;"></div>
+      <a href="wishlist.html">❤️ Wishlist</a>
+      <a href="cart.html">🛒 Cart</a>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="login.html">👤 Account</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-crown">👑</div>
+      <h1 class="hero-title">DVENTO</h1>
+      <h2 class="hero-subtitle">Smart Digital Shopping Management System</h2>
+      <p class="hero-values">LUXURY • INNOVATION • EXCELLENCE</p>
+      <p class="hero-description">
+        Experience the future of online shopping with premium products, unbeatable prices,
+        and exceptional service. Your journey to luxury starts here.
+      </p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-gold btn-lg">✨ Start Shopping</a>
+        <a href="#featured" class="btn btn-outline btn-lg">⚡ Explore Collection</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="stat-number" id="statProducts">48+</div>
+          <div class="stat-label">Premium Products</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">15K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">4.8</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <div class="features-strip reveal">
+    <div class="feature-card">
+      <div class="feature-icon cyan">🚚</div>
+      <div>
+        <h3>Free Shipping</h3>
+        <p>Complimentary shipping on all orders over $100 with premium packaging</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon emerald">🔒</div>
+      <div>
+        <h3>Secure Payment</h3>
+        <p>Bank-level security with encrypted transactions and fraud protection</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon gold">📈</div>
+      <div>
+        <h3>Best Prices</h3>
+        <p>Competitive pricing with exclusive deals and loyalty rewards</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon purple">🔄</div>
+      <div>
+        <h3>Easy Returns</h3>
+        <p>30-day hassle-free returns with full refund guarantee</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Pills -->
+  <div class="category-pills" id="categoryPills">
+    <button class="category-pill active" onclick="filterProducts('all')">All Products</button>
+    <button class="category-pill" onclick="filterProducts('electronics')">Electronics</button>
+    <button class="category-pill" onclick="filterProducts('fashion')">Fashion</button>
+    <button class="category-pill" onclick="filterProducts('jewelry')">Jewelry</button>
+    <button class="category-pill" onclick="filterProducts('home')">Home & Living</button>
+    <button class="category-pill" onclick="filterProducts('beauty')">Beauty & Health</button>
+    <button class="category-pill" onclick="filterProducts('sports')">Sports & Outdoors</button>
+    <button class="category-pill" onclick="filterProducts('books')">Books & Media</button>
+    <button class="category-pill" onclick="filterProducts('accessories')">Accessories</button>
+    <button class="category-pill" onclick="filterProducts('automotive')">Automotive</button>
+    <button class="category-pill" onclick="filterProducts('toys')">Toys</button>
+    <button class="category-pill" onclick="filterProducts('pets')">Pets</button>
+    <button class="category-pill" onclick="filterProducts('groceries')">Groceries</button>
+    <button class="category-pill" onclick="filterProducts('office')">Office</button>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="section" id="featured">
+    <div class="section-header reveal">
+      <span class="section-badge">⭐ FEATURED COLLECTION</span>
+      <h2 class="section-title">Premium Products</h2>
+      <p class="section-subtitle" id="productCount">Loading products...</p>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products loaded dynamically -->
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="products.html" class="btn btn-outline">View All Products →</a>
+    </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <div class="promo-banner reveal">
+    <div class="promo-banner-inner">
+      <div class="promo-content">
+        <span class="promo-tag">🔥 LIMITED TIME OFFER</span>
+        <h2 class="promo-title">Mega Sale - Up to 50% Off</h2>
+        <p class="promo-desc">Don't miss out on our biggest sale of the season. Premium electronics, fashion, and more
+          at unbeatable prices.</p>
+        <div class="promo-countdown" data-countdown="2026-05-01T00:00:00"></div>
+      </div>
+      <div>
+        <a href="products.html?sort=price-asc" class="btn btn-gold btn-lg">Shop the Sale ✨</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <section class="section" id="newArrivals">
+    <div class="section-header reveal">
+      <span class="section-badge">🆕 JUST DROPPED</span>
+      <h2 class="section-title">New Arrivals</h2>
+      <p class="section-subtitle">Fresh picks handcrafted for the modern lifestyle</p>
+    </div>
+    <div class="product-grid" id="newArrivalsGrid">
+      <!-- Loaded dynamically -->
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="section-header reveal">
+      <span class="section-badge">💬 REVIEWS</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Real reviews from real shoppers</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Arjun Mehta</div>
+            <div class="testimonial-role">Verified Buyer</div>
+          </div>
+          <div class="testimonial-stars"><span class="stars" style="color:var(--accent-gold)">★★★★★</span></div>
+        </div>
+        <p class="testimonial-text">"The product quality exceeded my expectations. Fast delivery and the packaging was
+          premium. Dvento is my go-to shopping platform now!"</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sophia Chen</div>
+            <div class="testimonial-role">Premium Member</div>
+          </div>
+          <div class="testimonial-stars"><span class="stars" style="color:var(--accent-gold)">★★★★★</span></div>
+        </div>
+        <p class="testimonial-text">"Amazing selection of products and the UI is so smooth. I love the quick checkout
+          process and the personalized recommendations. Highly recommended!"</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rahul Verma</div>
+            <div class="testimonial-role">Tech Enthusiast</div>
+          </div>
+          <div class="testimonial-stars"><span class="stars" style="color:var(--accent-gold)">★★★★☆</span></div>
+        </div>
+        <p class="testimonial-text">"Best electronics deals I've found online. The smart shopping features are genuinely
+          useful and the customer support is top-notch. 5 stars!"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter reveal">
+    <span class="section-badge">📧 STAY UPDATED</span>
+    <h2 class="section-title" style="margin-bottom:8px">Join the Dvento Club</h2>
+    <p class="section-subtitle" style="margin:0 auto 0">Get exclusive deals, early access to sales, and fashion updates
+      delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address..." id="newsletterEmail">
+      <button class="btn btn-gold" onclick="subscribeNewsletter()">Subscribe ✨</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name">DVENTO</div>
+          <p>Smart Digital Shopping Management System. Experience luxury shopping with premium products, secure
+            payments, and world-class service.</p>
+
+          <div
+            style="margin-top:24px; padding:16px; background:rgba(139,92,246,0.1); border-radius:12px; border:1px solid rgba(139,92,246,0.2);">
+            <h4 style="color:var(--text-primary); margin-bottom:12px; font-size:1.05rem;">Contact Us ☎️</h4>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.95rem; color:var(--text-muted)">
+              <span style="display:flex; align-items:center; gap:8px;">📧 <a href="mailto:dharsrinidhivya@gmail.com"
+                  style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;"
+                  onmouseover="this.style.color='var(--accent-cyan)'"
+                  onmouseout="this.style.color='var(--text-primary)'">dharsrinidhivya@gmail.com</a></span>
+              <span style="display:flex; align-items:center; gap:8px;">📞 <a href="tel:+919003269887"
+                  style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;"
+                  onmouseover="this.style.color='var(--accent-cyan)'"
+                  onmouseout="this.style.color='var(--text-primary)'">9003269887</a></span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <span
+              style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(52,211,153,0.15); color:var(--accent-emerald); border-radius:30px; font-weight:700; font-size:0.9rem; border:1px solid rgba(52,211,153,0.3); box-shadow: 0 4px 12px rgba(52,211,153,0.1);">
+              🇮🇳 Proudly Made in India
+            </span>
+          </div>
+
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?category=electronics">Electronics</a></li>
+            <li><a href="products.html?category=fashion">Fashion</a></li>
+            <li><a href="products.html?category=jewelry">Jewelry</a></li>
+            <li><a href="products.html?category=home">Home & Living</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="mailto:dharsrinidhivya@gmail.com">Email Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Dvento</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dvento. All rights reserved.</p>
+        <div class="footer-payments">
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>💳 PayPal</span>
+          <span style="font-weight:bold;color:#4ade80">UPI / GPay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+  <!-- Notification Bell -->
+  <div class="notification-float">
+    <button class="notification-bell" onclick="toggleNotifications()" title="Notifications">
+      🔔
+      <span class="notif-count">3</span>
+    </button>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav-inner">
+      <a href="index.html" class="mobile-nav-item active"><span class="nav-icon">🏠</span>Home</a>
+      <a href="products.html" class="mobile-nav-item"><span class="nav-icon">📦</span>Shop</a>
+      <a href="wishlist.html" class="mobile-nav-item"><span class="nav-icon">❤️</span>Wishlist</a>
+      <a href="cart.html" class="mobile-nav-item"><span class="nav-icon">🛒</span>Cart</a>
+      <a href="dashboard.html" class="mobile-nav-item"><span class="nav-icon">👤</span>Profile</a>
+    </div>
+  </nav>
+
+  <script src="js/mock-data.js"></script>`n
+  <script src="js/app.js"></script>
+  <script>
+    let allProducts = [];
+    let currentFilter = 'all';
+
+    async function loadProducts() {
+      const data = await apiGet('/api/products?limit=100');
+      if (data && data.products) {
+        allProducts = data.products;
+        // Cache all products
+        allProducts.forEach(p => productCache[p.id] = p);
+        document.getElementById('productCount').textContent = `${data.total} exclusive items available`;
+        document.getElementById('statProducts').textContent = data.total + '+';
+        renderFeatured();
+        renderNewArrivals();
+      } else {
+        document.getElementById('productGrid').innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1">Failed to load products. Please try again.</p>';
+      }
+    }
+
+    function renderFeatured() {
+      const filtered = currentFilter === 'all' ? allProducts : allProducts.filter(p => p.category === currentFilter);
+      const grid = document.getElementById('productGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);grid-column:1/-1">No products found in this category</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+    }
+
+    function renderNewArrivals() {
+      const newest = [...allProducts].sort((a, b) => b.id - a.id).slice(0, 6);
+      document.getElementById('newArrivalsGrid').innerHTML = newest.map(p => renderProductCard(p)).join('');
+    }
+
+    function filterProducts(category) {
+      currentFilter = category;
+      document.querySelectorAll('.category-pill').forEach(pill => {
+        pill.classList.toggle('active', pill.textContent.toLowerCase().includes(category) || (category === 'all' && pill.textContent.includes('All')));
+      });
+      renderFeatured();
+    }
+
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid email address', 'error');
+        return;
+      }
+      showToast('Welcome to Dvento Club! 🎉 Check your email for exclusive deals.', 'success');
+      document.getElementById('newsletterEmail').value = '';
+    }
+
+    loadProducts();
+  </script>
+</body>
+
+</html>

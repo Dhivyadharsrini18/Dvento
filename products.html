@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - DVENTO</title>
+  <meta name="description" content="Browse all premium products at Dvento. Filter by category, price, and rating.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>👑</text></svg>">
+</head>
+<body>
+  <!-- Top Banner -->
+  <div class="top-banner"><div class="banner-text">✨ Free shipping on orders over $100 | Premium Quality Guaranteed! ✨</div></div>
+  <!-- Navigation -->
+  <nav class="navbar"><div class="nav-main">
+    <a href="index.html" class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+    <img src="images/logo2.jpg" alt="DVENTO Logo" style="height: 55px; border-radius: 8px; object-fit: contain; box-shadow: 0 4px 12px rgba(139,92,246,0.2);">
+    <div class="logo-text" style="display:flex;flex-direction:column;justify-content:center;">
+        <span class="brand-name" style="font-size:1.6rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg, #e9d5ff, #c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;line-height:1;">DVENTO</span>
+        <span class="brand-tagline" style="font-size:0.7rem;color:var(--text-muted);font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Luxury Shopping</span>
+    </div>
+</a>
+    <div class="nav-search"><span class="search-icon">🔍</span><input type="text" id="searchInput" placeholder="Search products..." autocomplete="off"><div class="search-suggestions" id="searchSuggestions"></div></div>
+    <div class="nav-actions">
+      <button class="nav-action-btn theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+      <a href="wishlist.html" class="nav-action-btn" title="Wishlist">
+          ❤️<span class="badge wishlist-count" style="display:none">0</span></a>
+      <a href="login.html" class="nav-action-btn user-auth-btn">👤</a>
+      <a href="cart.html" class="nav-action-btn">🛒<span class="badge cart-count" style="display:none">0</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+  </div></nav>
+
+  <div class="page-layout listing-page">
+    <div class="page-container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span class="separator">/</span><span id="breadcrumbCat">Products</span>
+      </div>
+
+      <div class="listing-header">
+        <div>
+          <h1 class="page-title" id="pageTitle">All Products</h1>
+          <p class="result-count" id="resultCount">Loading...</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="filter-toggle-btn" onclick="document.querySelector('.filters-sidebar').classList.toggle('open')">⚙️ Filters</button>
+          <select class="sort-select" id="sortSelect" onchange="loadListingProducts()">
+            <option value="">Sort By</option>
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters"></div>
+
+      <div class="listing-layout" style="grid-template-columns: 260px 1fr">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar" id="filtersSidebar">
+          <div class="filter-section">
+            <h3>Categories <span class="clear-btn" onclick="clearCategoryFilter()">Clear</span></h3>
+            <div class="checkbox-group" id="categoryFilters">
+              <!-- Generated dynamically -->
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3>Price Range</h3>
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Min Price: <span id="priceMinDisplay" style="color: var(--text-primary); font-weight: 600;">$0</span></label>
+              <input type="range" min="0" max="1500" value="0" id="priceRangeMin" style="width: 100%" oninput="document.getElementById('priceMinDisplay').textContent = '$' + this.value" onchange="currentPage=1; loadListingProducts()">
+            </div>
+            <div>
+              <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Max Price: <span id="priceMaxDisplay" style="color: var(--text-primary); font-weight: 600;">$1500</span></label>
+              <input type="range" min="0" max="1500" value="1500" id="priceRange" style="width: 100%" oninput="document.getElementById('priceMaxDisplay').textContent = '$' + this.value" onchange="currentPage=1; loadListingProducts()">
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3>Rating</h3>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" value="4" onchange="loadListingProducts()"> ★★★★☆ & Up</label>
+              <label class="checkbox-label"><input type="checkbox" value="3" onchange="loadListingProducts()"> ★★★☆☆ & Up</label>
+              <label class="checkbox-label"><input type="checkbox" value="2" onchange="loadListingProducts()"> ★★☆☆☆ & Up</label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h3>Brands</h3>
+            <div class="checkbox-group" id="brandFilters">
+              <!-- Generated dynamically -->
+            </div>
+          </div>
+          <button class="btn btn-purple" style="width:100%;margin-top:8px" onclick="loadListingProducts()">Apply Filters</button>
+        </aside>
+
+        <!-- Product Grid -->
+        <main>
+          <div class="product-grid" id="productGrid">
+            <div class="page-loading" style="grid-column:1/-1"><div class="spinner"></div></div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+    <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name">DVENTO</div>
+          <p>Smart Digital Shopping Management System. Experience luxury shopping with premium products, secure payments, and world-class service.</p>
+          
+          <div style="margin-top:24px; padding:16px; background:rgba(139,92,246,0.1); border-radius:12px; border:1px solid rgba(139,92,246,0.2);">
+            <h4 style="color:var(--text-primary); margin-bottom:12px; font-size:1.05rem;">Contact Us ☎️</h4>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.95rem; color:var(--text-muted)">
+              <span style="display:flex; align-items:center; gap:8px;">📧 <a href="mailto:dharsrinidhivya@gmail.com" style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-primary)'">dharsrinidhivya@gmail.com</a></span>
+              <span style="display:flex; align-items:center; gap:8px;">📞 <a href="tel:+919003269887" style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-primary)'">9003269887</a></span>
+            </div>
+          </div>
+          
+          <div style="margin-top:20px;">
+            <span style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(52,211,153,0.15); color:var(--accent-emerald); border-radius:30px; font-weight:700; font-size:0.9rem; border:1px solid rgba(52,211,153,0.3); box-shadow: 0 4px 12px rgba(52,211,153,0.1);">
+              🇮🇳 Proudly Made in India
+            </span>
+          </div>
+
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?category=electronics">Electronics</a></li>
+            <li><a href="products.html?category=fashion">Fashion</a></li>
+            <li><a href="products.html?category=jewelry">Jewelry</a></li>
+            <li><a href="products.html?category=home">Home & Living</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="mailto:dharsrinidhivya@gmail.com">Email Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Dvento</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dvento. All rights reserved.</p>
+        <div class="footer-payments">
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>💳 PayPal</span>
+          <span style="font-weight:bold;color:#4ade80">UPI / GPay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop">↑</button>
+
+  `n  <script src="js/mock-data.js"></script>`n  <script src="js/app.js"></script>
+  <script>
+    let currentPage = 1;
+    let selectedCategory = '';
+
+    function getUrlParams() {
+      return new URLSearchParams(window.location.search);
+    }
+
+    async function loadListingProducts() {
+      const params = getUrlParams();
+      selectedCategory = params.get('category') || selectedCategory || '';
+      const search = params.get('search') || '';
+      const sort = document.getElementById('sortSelect').value;
+      const minPrice = document.getElementById('priceRangeMin').value;
+      const maxPrice = document.getElementById('priceRange').value;
+
+      // Get rating filter
+      const ratingChecks = document.querySelectorAll('.filter-section .checkbox-group input[value]');
+      let minRating = '';
+      ratingChecks.forEach(cb => { if (cb.checked && !isNaN(cb.value)) minRating = cb.value; });
+
+      let url = `/api/products?page=${currentPage}&limit=100`;
+      if (selectedCategory) url += `&category=${selectedCategory}`;
+      if (search) url += `&search=${encodeURIComponent(search)}`;
+      if (sort) url += `&sort=${sort}`;
+      if (minPrice > 0) url += `&minPrice=${minPrice}`;
+      if (maxPrice < 1500) url += `&maxPrice=${maxPrice}`;
+      if (minRating) url += `&minRating=${minRating}`;
+
+      const data = await apiGet(url);
+      if (!data) return;
+
+      // Cache products
+      data.products.forEach(p => productCache[p.id] = p);
+
+      document.getElementById('resultCount').innerHTML = `Showing <strong>${data.products.length}</strong> of <strong>${data.total}</strong> products`;
+      document.getElementById('productGrid').innerHTML = data.products.length > 0
+        ? data.products.map(p => renderProductCard(p)).join('')
+        : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🔍</div><h3>No products found</h3><p>Try adjusting your filters</p></div>';
+
+      // Update title
+      const title = selectedCategory ? selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1) : 'All Products';
+      document.getElementById('pageTitle').textContent = search ? `Search: "${search}"` : title;
+      document.getElementById('breadcrumbCat').textContent = title;
+
+      // Pagination
+      renderPagination(data.pages, data.page);
+    }
+
+    function renderPagination(totalPages, current) {
+      if (totalPages <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+      let html = '';
+      html += `<button ${current <= 1 ? 'disabled' : ''} onclick="goToPage(${current-1})">←</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="${i===current?'active':''}" onclick="goToPage(${i})">${i}</button>`;
+      }
+      html += `<button ${current >= totalPages ? 'disabled' : ''} onclick="goToPage(${current+1})">→</button>`;
+      document.getElementById('pagination').innerHTML = html;
+    }
+
+    function goToPage(page) { currentPage = page; loadListingProducts(); window.scrollTo({top:300,behavior:'smooth'}); }
+
+    async function loadFilters() {
+      const cats = await apiGet('/api/categories');
+      if (cats) {
+        document.getElementById('categoryFilters').innerHTML = cats.map(c => `
+          <label class="checkbox-label"><input type="checkbox" value="${c.name}" ${selectedCategory===c.name?'checked':''} onchange="onCategoryChange()"> ${c.name.charAt(0).toUpperCase()+c.name.slice(1)} (${c.count})</label>
+        `).join('');
+      }
+      const brands = await apiGet('/api/brands');
+      if (brands) {
+        document.getElementById('brandFilters').innerHTML = brands.slice(0,10).map(b => `
+          <label class="checkbox-label"><input type="checkbox" value="${b}"> ${b}</label>
+        `).join('');
+      }
+    }
+
+    function onCategoryChange() {
+      const checked = document.querySelectorAll('#categoryFilters input:checked');
+      selectedCategory = checked.length === 1 ? checked[0].value : '';
+      currentPage = 1;
+      loadListingProducts();
+    }
+
+    function clearCategoryFilter() {
+      document.querySelectorAll('#categoryFilters input').forEach(cb => cb.checked = false);
+      selectedCategory = '';
+      currentPage = 1;
+      loadListingProducts();
+    }
+
+    function updatePriceDisplay(val) { document.getElementById('priceMax').textContent = '$' + val; }
+
+    // Init
+    const params = getUrlParams();
+    selectedCategory = params.get('category') || '';
+    if (params.get('sort')) document.getElementById('sortSelect').value = params.get('sort');
+    loadFilters();
+    loadListingProducts();
+  </script>
+</body>
+</html>
+
+

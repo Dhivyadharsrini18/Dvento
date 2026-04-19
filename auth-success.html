@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signing In... - DVENTO</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>👑</text></svg>">
+</head>
+<body>
+  <div style="display:flex;justify-content:center;align-items:center;min-height:100vh;flex-direction:column;gap:20px;text-align:center;padding:2rem;">
+    <div style="font-size:4rem;animation: float 3s ease-in-out infinite;">✅</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;background:linear-gradient(90deg,#e9d5ff,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+      Google Sign-In Successful!
+    </h2>
+    <p style="color:var(--text-secondary);font-size:1rem;">Redirecting you to your dashboard...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // Extract token and user from URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    const userData = params.get('user');
+
+    if (token && userData) {
+      try {
+        const user = JSON.parse(decodeURIComponent(userData));
+        // Save to localStorage
+        localStorage.setItem('dvento-user', JSON.stringify(user));
+        localStorage.setItem('dvento-token', token);
+        
+        // Redirect to dashboard
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      } catch (err) {
+        document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;min-height:100vh;flex-direction:column;gap:16px;text-align:center;padding:2rem"><div style="font-size:3rem">❌</div><h3>Authentication Error</h3><p style="color:var(--text-secondary)">Failed to process Google sign-in. Please try again.</p><a href="login.html" style="color:var(--accent-purple-light)">← Back to Login</a></div>';
+      }
+    } else {
+      document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;min-height:100vh;flex-direction:column;gap:16px;text-align:center;padding:2rem"><div style="font-size:3rem">❌</div><h3>No Authentication Data</h3><p style="color:var(--text-secondary)">Something went wrong. Please try signing in again.</p><a href="login.html" style="color:var(--accent-purple-light)">← Back to Login</a></div>';
+    }
+  </script>
+</body>
+</html>
+

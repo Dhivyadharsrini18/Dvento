@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - DVENTO</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>👑</text></svg>">
+</head>
+<body>
+  <div class="top-banner"><div class="banner-text">🔒 Secure Checkout - Your data is encrypted and protected ✨</div></div>
+  <nav class="navbar"><div class="nav-main">
+    <a href="index.html" class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+    <img src="images/logo2.jpg" alt="DVENTO Logo" style="height: 55px; border-radius: 8px; object-fit: contain; box-shadow: 0 4px 12px rgba(139,92,246,0.2);">
+    <div class="logo-text" style="display:flex;flex-direction:column;justify-content:center;">
+        <span class="brand-name" style="font-size:1.6rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg, #e9d5ff, #c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;line-height:1;">DVENTO</span>
+        <span class="brand-tagline" style="font-size:0.7rem;color:var(--text-muted);font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Luxury Shopping</span>
+    </div>
+</a>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-action-btn">🛒<span class="badge cart-count" style="display:none">0</span></a>
+    </div>
+  </div></nav>
+
+  <div class="page-layout">
+    <div class="page-container" style="max-width:900px">
+      <h1 class="page-title" style="text-align:center">Secure Checkout</h1>
+
+      <!-- Steps -->
+      <div class="checkout-steps" id="checkoutSteps">
+        <div class="checkout-step active" data-step="1"><span class="step-number">1</span><span class="step-label">Address</span></div>
+        <div class="step-connector"></div>
+        <div class="checkout-step" data-step="2"><span class="step-number">2</span><span class="step-label">Payment</span></div>
+        <div class="step-connector"></div>
+        <div class="checkout-step" data-step="3"><span class="step-number">3</span><span class="step-label">Review</span></div>
+        <div class="step-connector"></div>
+        <div class="checkout-step" data-step="4"><span class="step-number">4</span><span class="step-label">Done</span></div>
+      </div>
+
+      <!-- Step Content -->
+      <div id="stepContent"></div>
+    </div>
+  </div>
+
+  `n  <script src="js/mock-data.js"></script>`n  <script src="js/app.js"></script>
+  <script>
+    let currentStep = 1;
+    let checkoutData = { address: {}, payment: '' };
+
+    function renderStep() {
+      // Update step indicators
+      document.querySelectorAll('.checkout-step').forEach(step => {
+        const s = parseInt(step.dataset.step);
+        step.classList.remove('active', 'completed');
+        if (s === currentStep) step.classList.add('active');
+        if (s < currentStep) step.classList.add('completed');
+      });
+
+      const container = document.getElementById('stepContent');
+      const subtotal = getCartTotal();
+      const shipping = subtotal >= 100 ? 0 : 9.99;
+      const tax = parseFloat((subtotal * 0.08).toFixed(2));
+      const total = subtotal + shipping + tax;
+
+      if (DventoApp.cart.length === 0 && currentStep < 4) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔍</div><h3>Cart is empty</h3><a href="products.html" class="btn btn-gold">Shop Now</a></div>';
+        return;
+      }
+
+      if (currentStep === 1) {
+        container.innerHTML = `
+          <div class="checkout-section">
+            <h3>ðŸ“ Shipping Address</h3>
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="addrName" value="${checkoutData.address.name || (DventoApp.user?.name || '')}" required></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="addrEmail" type="email" value="${checkoutData.address.email || (DventoApp.user?.email || '')}" required></div>
+              <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="addrPhone" value="${checkoutData.address.phone || ''}" placeholder="+1 (555) 000-0000"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Street Address</label><input class="form-input" id="addrStreet" value="${checkoutData.address.street || ''}" placeholder="123 Main St, Apt 4B" required></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">City</label><input class="form-input" id="addrCity" value="${checkoutData.address.city || ''}" required></div>
+              <div class="form-group"><label class="form-label">State</label><input class="form-input" id="addrState" value="${checkoutData.address.state || ''}"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">ZIP Code</label><input class="form-input" id="addrZip" value="${checkoutData.address.zip || ''}" required></div>
+              <div class="form-group"><label class="form-label">Country</label><select class="form-input"><option>United States</option><option>India</option><option>United Kingdom</option><option>Canada</option></select></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px">
+            <a href="cart.html" class="btn btn-ghost">â† Back to Cart</a>
+            <button class="btn btn-gold" onclick="saveAddress()">Continue to Payment →</button>
+          </div>
+        `;
+      } else if (currentStep === 2) {
+        container.innerHTML = `
+          <div class="checkout-section">
+            <h3>💳 Payment Method</h3>
+            <div class="payment-methods">
+              <div class="payment-method selected" onclick="selectPayment(this,'card')">
+                <span class="pm-icon">💳</span>
+                <div><div class="pm-name">Credit / Debit Card</div><div class="pm-desc">Visa, Mastercard, Amex</div></div>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this,'paypal')">
+                <span class="pm-icon">ðŸ…¿ï¸</span>
+                <div><div class="pm-name">PayPal</div><div class="pm-desc">Pay securely with PayPal</div></div>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this,'upi')">
+                <span class="pm-icon">📱</span>
+                <div><div class="pm-name">UPI / Digital Wallet</div><div class="pm-desc">Google Pay, PhonePe, Paytm</div></div>
+              </div>
+            </div>
+            <div id="cardForm" style="margin-top:20px">
+              <div class="form-group"><label class="form-label">Card Number</label><input class="form-input" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Expiry</label><input class="form-input" placeholder="MM/YY"></div>
+                <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="123" maxlength="4" type="password"></div>
+              </div>
+              <div class="form-group"><label class="form-label">Cardholder Name</label><input class="form-input" placeholder="Name on card"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px">
+            <button class="btn btn-ghost" onclick="currentStep=1;renderStep()">â† Back</button>
+            <button class="btn btn-gold" onclick="currentStep=3;checkoutData.payment='card';renderStep()">Review Order →</button>
+          </div>
+        `;
+      } else if (currentStep === 3) {
+        container.innerHTML = `
+          <div class="checkout-section">
+            <h3>📋 Order Review</h3>
+            <div style="margin-bottom:20px">
+              <h4 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px">Shipping To:</h4>
+              <p style="font-size:0.9rem">${checkoutData.address.name}</p>
+              <p style="font-size:0.85rem;color:var(--text-secondary)">${checkoutData.address.street}, ${checkoutData.address.city}, ${checkoutData.address.state} ${checkoutData.address.zip}</p>
+            </div>
+            <div style="margin-bottom:20px">
+              <h4 style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px">Items (${getCartCount()}):</h4>
+              ${DventoApp.cart.map(item => `
+                <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border-subtle)">
+                  <img src="${item.image}" style="width:50px;height:50px;object-fit:cover;border-radius:6px" onerror="this.style.display='none'">
+                  <div style="flex:1"><div style="font-size:0.9rem;font-weight:500">${item.title}</div><div style="font-size:0.8rem;color:var(--text-muted)">Qty: ${item.quantity}</div></div>
+                  <span style="font-weight:700;color:var(--accent-gold)">${formatPrice(item.price * item.quantity)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="summary-row"><span class="label">Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+            <div class="summary-row"><span class="label">Shipping</span><span>${shipping === 0 ? 'FREE' : formatPrice(shipping)}</span></div>
+            <div class="summary-row"><span class="label">Tax</span><span>${formatPrice(tax)}</span></div>
+            <div class="summary-row total"><span class="label">Total</span><span class="value">${formatPrice(total)}</span></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px">
+            <button class="btn btn-ghost" onclick="currentStep=2;renderStep()">â† Back</button>
+            <button class="btn btn-gold btn-lg" onclick="placeOrder()" id="placeOrderBtn">ðŸ›ï¸ Place Order - ${formatPrice(total)}</button>
+          </div>
+        `;
+      } else if (currentStep === 4) {
+        container.innerHTML = `
+          <div class="order-confirmation">
+            <div class="confirmation-icon">✅</div>
+            <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;margin-bottom:8px">Order Placed!</h2>
+            <p style="color:var(--text-secondary);margin-bottom:16px">Thank you for your order. You'll receive a confirmation email shortly.</p>
+            <div class="confirmation-order-id" id="orderId"></div>
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:24px">
+              <a href="orders.html" class="btn btn-purple">📋 View Orders</a>
+              <a href="products.html" class="btn btn-gold">Continue Shopping ✨</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function saveAddress() {
+      const name = document.getElementById('addrName').value.trim();
+      const street = document.getElementById('addrStreet').value.trim();
+      const city = document.getElementById('addrCity').value.trim();
+      if (!name || !street || !city) { showToast('Please fill all required fields', 'error'); return; }
+      checkoutData.address = {
+        name, street, city,
+        email: document.getElementById('addrEmail').value,
+        phone: document.getElementById('addrPhone').value,
+        state: document.getElementById('addrState').value,
+        zip: document.getElementById('addrZip').value
+      };
+      currentStep = 2;
+      renderStep();
+    }
+
+    function selectPayment(el, method) {
+      document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+      el.classList.add('selected');
+      checkoutData.payment = method;
+    }
+
+    async function placeOrder() {
+      const btn = document.getElementById('placeOrderBtn');
+      btn.textContent = 'Processing...'; btn.disabled = true;
+
+      try {
+        const orderData = {
+          userId: DventoApp.user?.id || 0,
+          items: DventoApp.cart.map(item => ({ productId: item.id, quantity: item.quantity, price: item.price })),
+          address: checkoutData.address
+        };
+        const order = await apiPost('/api/orders', orderData);
+        clearCart();
+        currentStep = 4;
+        renderStep();
+        document.getElementById('orderId').textContent = `Order ID: ${order.id}`;
+        showToast('Order placed successfully! 🎉', 'success');
+      } catch (err) {
+        showToast('Order failed. Please try again.', 'error');
+        btn.textContent = 'Place Order'; btn.disabled = false;
+      }
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
+
+
