@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - DVENTO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>👑</text></svg>">
+</head>
+<body>
+  <div class="top-banner"><div class="banner-text">✨ Free shipping on orders over $100 ✨</div></div>
+  <nav class="navbar"><div class="nav-main">
+    <a href="/" class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+    <img src="/images/logo2.jpg" alt="DVENTO Logo" style="height: 55px; border-radius: 8px; object-fit: contain; box-shadow: 0 4px 12px rgba(139,92,246,0.2);">
+    <div class="logo-text" style="display:flex;flex-direction:column;justify-content:center;">
+        <span class="brand-name" style="font-size:1.6rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg, #e9d5ff, #c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;line-height:1;">DVENTO</span>
+        <span class="brand-tagline" style="font-size:0.7rem;color:var(--text-muted);font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-top:2px;">Luxury Shopping</span>
+    </div>
+</a>
+    <div class="nav-search"><span class="search-icon">🔍</span><input type="text" id="searchInput" placeholder="Search..." autocomplete="off"><div class="search-suggestions" id="searchSuggestions"></div></div>
+    <div class="nav-actions">
+      <button class="nav-action-btn theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+      <a href="/cart.html" class="nav-action-btn">🛒<span class="badge cart-count" style="display:none">0</span></a>
+      <a href="/login.html" class="nav-action-btn user-auth-btn">👤</a>
+    </div>
+  </div></nav>
+
+  <div class="page-layout">
+    <div class="page-container">
+      <div class="breadcrumb"><a href="/">Home</a><span class="separator">/</span><span>Wishlist</span></div>
+      <h1 class="page-title">My Wishlist ❤️ <span id="wishCount" style="font-size:1rem;color:var(--text-muted);font-weight:400"></span></h1>
+      <div id="wishlistContent"></div>
+    </div>
+  </div>
+
+    <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name">DVENTO</div>
+          <p>Smart Digital Shopping Management System. Experience luxury shopping with premium products, secure payments, and world-class service.</p>
+          
+          <div style="margin-top:24px; padding:16px; background:rgba(139,92,246,0.1); border-radius:12px; border:1px solid rgba(139,92,246,0.2);">
+            <h4 style="color:var(--text-primary); margin-bottom:12px; font-size:1.05rem;">Contact Us ☎️</h4>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.95rem; color:var(--text-muted)">
+              <span style="display:flex; align-items:center; gap:8px;">📧 <a href="mailto:dharsrinidhivya@gmail.com" style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-primary)'">dharsrinidhivya@gmail.com</a></span>
+              <span style="display:flex; align-items:center; gap:8px;">📞 <a href="tel:+919003269887" style="color:var(--text-primary); text-decoration:none; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-primary)'">9003269887</a></span>
+            </div>
+          </div>
+          
+          <div style="margin-top:20px;">
+            <span style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(52,211,153,0.15); color:var(--accent-emerald); border-radius:30px; font-weight:700; font-size:0.9rem; border:1px solid rgba(52,211,153,0.3); box-shadow: 0 4px 12px rgba(52,211,153,0.1);">
+              🇮🇳 Proudly Made in India
+            </span>
+          </div>
+
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/products.html">All Products</a></li>
+            <li><a href="/products.html?category=electronics">Electronics</a></li>
+            <li><a href="/products.html?category=fashion">Fashion</a></li>
+            <li><a href="/products.html?category=jewelry">Jewelry</a></li>
+            <li><a href="/products.html?category=home">Home & Living</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="/orders.html">Track Order</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="mailto:dharsrinidhivya@gmail.com">Email Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Dvento</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="/admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Dvento. All rights reserved.</p>
+        <div class="footer-payments">
+          <span>💳 Visa</span>
+          <span>💳 Mastercard</span>
+          <span>💳 PayPal</span>
+          <span style="font-weight:bold;color:#4ade80">UPI / GPay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    function renderWishlist() {
+      const container = document.getElementById('wishlistContent');
+      if (DventoApp.wishlist.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">❤️</div><h3>Your wishlist is empty</h3><p>Save products you love for later</p><a href="/products.html" class="btn btn-gold">Browse Products ✨</a></div>`;
+        document.getElementById('wishCount').textContent = '';
+        return;
+      }
+      document.getElementById('wishCount').textContent = `(${DventoApp.wishlist.length} items)`;
+      container.innerHTML = `
+        <div class="wishlist-grid">
+          ${DventoApp.wishlist.map(item => `
+            <div class="product-card wishlist-item">
+              <div class="product-card-image">
+                <img src="${item.image}" alt="${item.title}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%231a1a3e%22 width=%22400%22 height=%22300%22/></svg>'">
+              </div>
+              <div class="product-card-body">
+                <span class="product-category-tag">${item.category}</span>
+                <h3 class="product-card-title">${item.title}</h3>
+                ${item.rating ? `<div class="product-card-rating"><span class="stars">${renderStars(item.rating.rate)}</span><span class="rating-text">(${item.rating.rate})</span></div>` : ''}
+                <div class="product-card-footer">
+                  <div class="product-price">
+                    <span class="current">${formatPrice(item.price)}</span>
+                    ${item.originalPrice ? `<span class="original">${formatPrice(item.originalPrice)}</span>` : ''}
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                  <button class="btn btn-gold btn-sm" style="flex:1" onclick="moveToCart(${item.id})">🛒 Add to Cart</button>
+                  <button class="btn btn-ghost btn-sm" onclick="removeWishItem(${item.id})">🗑</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function moveToCart(id) {
+      const item = DventoApp.wishlist.find(i => i.id === id);
+      if (item) {
+        addToCart(item);
+        DventoApp.wishlist = DventoApp.wishlist.filter(i => i.id !== id);
+        localStorage.setItem('dvento-wishlist', JSON.stringify(DventoApp.wishlist));
+        updateWishlistBadge();
+        renderWishlist();
+      }
+    }
+
+    function removeWishItem(id) {
+      DventoApp.wishlist = DventoApp.wishlist.filter(i => i.id !== id);
+      localStorage.setItem('dvento-wishlist', JSON.stringify(DventoApp.wishlist));
+      updateWishlistBadge();
+      renderWishlist();
+      showToast('Removed from wishlist', 'info');
+    }
+
+    renderWishlist();
+  </script>
+</body>
+</html>
